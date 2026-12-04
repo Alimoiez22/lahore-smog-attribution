@@ -1,0 +1,57 @@
+# All study settings. Values reviewed by Ali on 2026-12-05 are marked (D#) with the
+# decision number in docs/DECISIONS.md.
+
+# Headline station: US Diplomatic Post Lahore (OpenAQ 8664), from sentinel-aq
+# results/m1_locations.csv. Fire bearings and distances are measured from here.
+station:
+  id: 8664
+  name: US Diplomatic Post Lahore
+  latitude: 31.560078
+  longitude: 74.33589
+
+second_station:
+  id: 4568423
+  name: Model Town (AirGradient)
+  latitude: 31.491676
+  longitude: 74.313288
+
+timezone: Asia/Karachi          # PKT, UTC+5, no daylight saving
+
+# Winters are labelled by the year they start: winter 2019 = Oct 2019 to Feb 2020. (D5)
+winter_months: [10, 11, 12, 1, 2]
+burning_months: [10, 11, 12]    # H3 compares these with Jan-Feb
+headline_winters: [2019, 2020, 2021, 2022, 2023, 2024]
+second_station_winters: [2025]
+
+pm25:
+  min_valid_hours: 18           # (D3)
+
+fires:
+  # Pakistani and Indian Punjab plus Haryana: west, south, east, north (degrees)
+  bbox: [69.0, 27.5, 78.5, 33.5]
+  sources: [VIIRS_SNPP_SP, VIIRS_NOAA20_SP]
+  keep_confidence: [n, h]       # nominal and high (D9, proposed)
+  rings_km: [0, 100, 250, 500]  # (D4)
+  upwind_tolerance_deg: 30      # (D4)
+  lags_days: [1, 2, 3]
+
+weather:
+  upwind_wind_level: 100m       # (D8, proposed)
+  hourly_variables:
+    - wind_speed_10m
+    - wind_direction_10m
+    - wind_speed_100m
+    - wind_direction_100m
+    - temperature_2m
+    - relative_humidity_2m
+    - precipitation
+    - boundary_layer_height
+
+evaluation:
+  bootstrap_block_days: 7       # (D7)
+  bootstrap_reps: 2000
+  random_seed: 20261205
+
+robustness:
+  rings_km_alternatives: [[0, 50, 150, 300], [0, 150, 400, 700]]
+  tolerance_alternatives: [15, 45]

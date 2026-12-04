@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+# Raw and interim data are not committed: the PM2.5 reference data has no stated licence,
+# and FIRMS/ERA5 files are large. data/manifest.json records URL, rows and SHA-256 instead.
+data/raw/
+data/interim/

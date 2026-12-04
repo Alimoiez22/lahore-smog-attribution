@@ -1,0 +1,20 @@
+{
+  "data/raw/weather_hourly_second_station.parquet": {
+    "source": "https://archive-api.open-meteo.com/v1/archive",
+    "start": "2019-09-27",
+    "end": "2026-02-28",
+    "rows": 56328,
+    "sha256": "70bb2624f21312cdef994055996845ce5ad4fb7246b5f8d37e423e18d943e8b6",
+    "licence": "CC BY 4.0 (Open-Meteo)",
+    "retrieved_utc": "2026-12-04T19:22:22Z"
+  },
+  "data/raw/weather_hourly_station.parquet": {
+    "source": "https://archive-api.open-meteo.com/v1/archive",
+    "start": "2019-09-27",
+    "end": "2026-02-28",
+    "rows": 56328,
+    "sha256": "73a486b7fce18060c394653840bcdc0b9cf2cc9bdf7488555fc04e22c1431642",
+    "licence": "CC BY 4.0 (Open-Meteo)",
+    "retrieved_utc": "2026-12-04T19:22:19Z"
+  }
+}
