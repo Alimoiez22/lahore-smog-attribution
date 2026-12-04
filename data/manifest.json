@@ -1,4 +1,31 @@
 {
+  "data/raw/firms_VIIRS_NOAA20_SP.parquet": {
+    "source": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/<MAP_KEY>/{source}/{bbox}/{days}/{start}",
+    "start": "2019-09-27",
+    "end": "2026-02-28",
+    "rows": 919457,
+    "sha256": "de57cfd9ef9fd5a886e5a48c142301d1729b8d4b9ac12d0466f88051cedfaa73",
+    "licence": "NASA FIRMS, open data (cite LANCE FIRMS)",
+    "retrieved_utc": "2026-12-04T20:51:25Z"
+  },
+  "data/raw/firms_VIIRS_SNPP_SP.parquet": {
+    "source": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/<MAP_KEY>/{source}/{bbox}/{days}/{start}",
+    "start": "2019-09-27",
+    "end": "2026-02-28",
+    "rows": 893470,
+    "sha256": "18863c0030f9bb293ebf9d9bbb98427f7c20a63f3fb9963dfd078ee609d136ff",
+    "licence": "NASA FIRMS, open data (cite LANCE FIRMS)",
+    "retrieved_utc": "2026-12-04T20:05:24Z"
+  },
+  "data/raw/pm25_hourly_sentinel_export.csv": {
+    "source": "sentinel-aq export (complete/revised location-days)",
+    "start": "2019-05-23",
+    "end": "2026-11-30",
+    "rows": 46404,
+    "sha256": "0364949c543d8f9f422f93015587272c82a453a67fdf20569b801b94ef74ce0c",
+    "licence": "OpenAQ: 8664 licence not stated; 4568423 CC BY 4.0; not redistributed",
+    "retrieved_utc": "2026-12-04T20:51:25Z"
+  },
   "data/raw/weather_hourly_second_station.parquet": {
     "source": "https://archive-api.open-meteo.com/v1/archive",
     "start": "2019-09-27",
