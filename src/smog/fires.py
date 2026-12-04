@@ -18,6 +18,24 @@ from smog.geo import bearing_deg, haversine_km, is_downwind, is_upwind, ring_ind
 
 AREA_URL = "https://firms.modaps.eosdis.nasa.gov/api/area/csv/{key}/{source}/{bbox}/{days}/{start}"
 MAX_DAYS = 5
+RETRIES = 5
+
+
+def _get_with_retries(url: str) -> requests.Response:
+    """GET with backoff on network errors and 5xx; a 4xx (bad request) fails at once."""
+    for attempt in range(RETRIES):
+        try:
+            resp = requests.get(url, timeout=180)
+            if resp.status_code < 500:
+                resp.raise_for_status()
+                return resp
+            if attempt == RETRIES - 1:
+                resp.raise_for_status()
+        except (requests.ConnectionError, requests.Timeout):
+            if attempt == RETRIES - 1:
+                raise
+        time.sleep(2**attempt * 5)
+    raise RuntimeError("unreachable")
 
 
 def fetch_area(key: str, source: str, bbox: list[float], start: date, end: date) -> pd.DataFrame:
@@ -28,8 +46,7 @@ def fetch_area(key: str, source: str, bbox: list[float], start: date, end: date)
     while cur <= end:
         days = min(MAX_DAYS, (end - cur).days + 1)
         url = AREA_URL.format(key=key, source=source, bbox=box, days=days, start=cur.isoformat())
-        resp = requests.get(url, timeout=180)
-        resp.raise_for_status()
+        resp = _get_with_retries(url)
         if resp.text.startswith("Invalid") or "error" in resp.text[:200].lower():
             raise RuntimeError(f"FIRMS refused the request for {source} {cur}: {resp.text[:120]}")
         if resp.text.strip():

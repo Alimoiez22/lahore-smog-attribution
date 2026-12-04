@@ -10,8 +10,8 @@ set -euo pipefail
 OUT="$(cd "$(dirname "$0")/.." && pwd)/data/raw/pm25_hourly_sentinel_export.csv"
 mkdir -p "$(dirname "$OUT")"
 
-docker exec -i sentinel-db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -v ON_ERROR_STOP=1 -q' >"$OUT" <<'SQL'
-\copy (
+docker exec -i sentinel-db sh -c 'psql -U "$POSTGRES_USER" -d warehouse -v ON_ERROR_STOP=1 -q' >"$OUT" <<'SQL'
+COPY (
   SELECT f.location_id,
          to_char((f.ts_utc - interval '1 hour') AT TIME ZONE 'Asia/Karachi', 'YYYY-MM-DD HH24:00') AS hour_local,
          f.value AS pm25
@@ -24,7 +24,7 @@ docker exec -i sentinel-db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -v 
     AND f.location_id IN (8664, 4568423)
     AND s.status IN ('complete', 'revised')
   ORDER BY f.location_id, f.ts_utc
-) TO STDOUT WITH CSV HEADER
+) TO STDOUT WITH CSV HEADER;
 SQL
 
 echo "wrote $(($(wc -l <"$OUT") - 1)) rows to $OUT"

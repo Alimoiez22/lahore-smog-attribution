@@ -8,17 +8,13 @@ import sys
 from datetime import date
 from pathlib import Path
 
-import matplotlib
+import pandas as pd
+from dotenv import load_dotenv
 
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-import pandas as pd  # noqa: E402
-from dotenv import load_dotenv  # noqa: E402
-
-from smog import fires, manifest, pm25, weather  # noqa: E402
-from smog.config import ROOT, Settings, Station, load_settings  # noqa: E402
-from smog.features import build_table, check_no_leakage  # noqa: E402
-from smog.models import effect_per_100_fires, leave_one_winter_out, model_specs, score_table  # noqa: E402
+from smog import fires, manifest, pm25, weather
+from smog.config import ROOT, Settings, Station, load_settings
+from smog.features import build_table, check_no_leakage
+from smog.models import effect_per_100_fires, leave_one_winter_out, model_specs, score_table
 
 RAW = ROOT / "data" / "raw"
 INTERIM = ROOT / "data" / "interim"
@@ -112,6 +108,12 @@ def _evaluate(s: Settings, t: pd.DataFrame, fire_kind: str = "up") -> pd.DataFra
 
 
 def _lag_figure(eff: pd.DataFrame, placebo: pd.DataFrame, out: Path) -> None:
+    # Imported here so `smog data` does not load matplotlib.
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
     fig, ax = plt.subplots(figsize=(6.5, 4))
     for df, label, dx in (
         (eff, "Upwind fires", -0.08),
