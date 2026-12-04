@@ -9,3 +9,5 @@ __pycache__/
 # and FIRMS/ERA5 files are large. data/manifest.json records URL, rows and SHA-256 instead.
 data/raw/
 data/interim/
+# Daily PM2.5 per station is derived from data with no stated licence; only summaries are committed.
+experiments/results/table_*.csv
