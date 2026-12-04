@@ -172,8 +172,15 @@ def cmd_results(s: Settings) -> int:
     pd.concat(by_month).to_csv(RESULTS / "effect_by_lag_and_month.csv", index=False)
     _lag_figure(eff, placebo, RESULTS / "fig_effect_by_lag.png")
 
+    # Robustness: exclude each Diwali and the day after (night fireworks raise the next day's mean).
+    hol = pd.read_csv(ROOT / "config" / "holidays.csv", parse_dates=["date"])
+    excluded = set(hol["date"]) | set(hol["date"] + pd.Timedelta(days=1))
+    e = effect_per_100_fires(t[~t["date"].isin(excluded)], "up")
+    e.insert(0, "days_excluded", int(t["date"].isin(excluded).sum()))
+    e.to_csv(RESULTS / "robustness_without_diwali.csv", index=False)
+
     rob = []
-    for rings in s.rings_alternatives:
+    for rings in [s.rings_km, *s.rings_alternatives]:
         for tol in [s.upwind_tolerance_deg, *s.tolerance_alternatives]:
             tt = _station_table(s, s.station, "station", s.headline_winters, rings, tol)
             e = effect_per_100_fires(tt, "up")
