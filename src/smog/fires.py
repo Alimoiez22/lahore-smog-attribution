@@ -1,7 +1,7 @@
 """NASA FIRMS VIIRS active fires -> daily upwind/downwind counts and FRP per ring.
 
 FIRMS area API: /api/area/csv/{MAP_KEY}/{SOURCE}/{west,south,east,north}/{DAY_RANGE}/{DATE}
-returns up to DAY_RANGE (1..10) days starting at DATE. Times are UTC.
+returns up to DAY_RANGE (1..5, the limit as of Dec 2026) days starting at DATE. Times are UTC.
 """
 
 from __future__ import annotations
@@ -17,7 +17,7 @@ import requests
 from smog.geo import bearing_deg, haversine_km, is_downwind, is_upwind, ring_index
 
 AREA_URL = "https://firms.modaps.eosdis.nasa.gov/api/area/csv/{key}/{source}/{bbox}/{days}/{start}"
-MAX_DAYS = 10
+MAX_DAYS = 5
 
 
 def fetch_area(key: str, source: str, bbox: list[float], start: date, end: date) -> pd.DataFrame:

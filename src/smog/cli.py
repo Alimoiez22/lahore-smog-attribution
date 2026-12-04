@@ -55,7 +55,7 @@ def cmd_data(s: Settings) -> int:
     for src in s.fire_sources if key else []:
         out = RAW / f"firms_{src}.parquet"
         if not out.exists():
-            print(f"fires: downloading {src} {start}..{end} (10 days per request)")
+            print(f"fires: downloading {src} {start}..{end} ({fires.MAX_DAYS} days per request)")
             f = fires.fetch_area(key, src, s.fire_bbox, start, end)
             fires.validate(f).to_parquet(out, index=False)
             manifest.record(
