@@ -44,4 +44,4 @@ Fires are counted per day in rings around the US Diplomatic Post (0-100, 100-250
 
 ## How this was built
 
-I reviewed the question, hypotheses and core design choices at checkpoints. The code, pipeline, analysis runs and first drafts were written with Claude Code. [docs/REPORT.md](docs/REPORT.md) marks which interpretation I have approved, and [docs/DECISIONS.md](docs/DECISIONS.md) marks which decisions are still proposed.
+I reviewed the question, hypotheses and core design choices at checkpoints. The code, pipeline, analysis runs and first drafts were written with Claude Code. [docs/REPORT.md](docs/REPORT.md) records my approval of the interpretation, and [docs/DECISIONS.md](docs/DECISIONS.md) marks which decisions are still proposed.

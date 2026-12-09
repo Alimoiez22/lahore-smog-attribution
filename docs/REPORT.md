@@ -1,6 +1,6 @@
 # Do upwind crop fires explain Lahore's day-to-day winter PM2.5, after weather?
 
-Status: results final for v1; interpretation partly reviewed (see section 6).
+Status: results final for v1; interpretation reviewed by Ali on 2026-12-09 (section 6).
 
 ## 1. Question and hypotheses
 
@@ -86,15 +86,15 @@ Leaving out any other single winter leaves the section 4 result about where it i
 
 ## 6. Interpretation
 
-Answers 3, 6, 7 and 8 below were drafted by Claude from the results in section 4 and approved by Ali on 2026-12-09 ("Yes, do both"). Answers 1, 2 and 4 were approved on the same date, but section 5 changed what they rest on, so they are marked **pending Ali's re-review** with a revised proposal.
+All answers below were drafted by Claude from the results and approved by Ali on 2026-12-09. Answers 3, 6, 7 and 8 were approved as first written ("Yes, do both"). Answers 1, 2 and 4 were revised after the post-hoc checks in section 5 and the revised wording was approved ("Yes, approve").
 
-**Main finding** (pending re-review). In the pre-registered analysis, upwind fire counts do not measurably improve prediction of Lahore's daily winter PM2.5 once weather is included, and the only clear link is same-day (+2.4 µg/m³ per 100 upwind fires). Proposed addition: this null result depends on four days around 6 November 2019. Without them, fires 1 to 3 days earlier show positive effects of about 5 to 8 µg/m³ per 100 fires. Because that check was chosen after seeing the data, the lagged effect is a lead for further work, not a finding.
+**Main finding** (approved). In the pre-registered analysis, upwind fire counts do not measurably improve prediction of Lahore's daily winter PM2.5 once weather is included, and the only clear link is same-day (+2.4 µg/m³ per 100 upwind fires). This null result depends on four days around 6 November 2019. Without them, fires 1 to 3 days earlier show positive effects of about 5 to 8 µg/m³ per 100 fires. Because that check was chosen after seeing the data, the lagged effect is a lead for further work, not a finding.
 
-**Why same-day but not lagged** (pending re-review). Fires within 250 km can bring smoke to Lahore within hours, and both VIIRS overpasses (about 01:30 and 13:30 local) fall inside the same day. Fire counts on neighbouring days move together, and the lags enter the regression together, so they compete for the same signal. Proposed addition: section 5 suggests the missing lagged effect is at least partly caused by one rain event, not by smoke arriving only on the same day.
+**Why same-day but not lagged** (approved). Fires within 250 km can bring smoke to Lahore within hours, and both VIIRS overpasses (about 01:30 and 13:30 local) fall inside the same day. Fire counts on neighbouring days move together, and the lags enter the regression together, so they compete for the same signal. Section 5 suggests the missing lagged effect is at least partly caused by one rain event, not by smoke arriving only on the same day.
 
 **The downwind placebo** (approved). The weak positive same-day placebo (+1.1, interval touching zero) suggests part of the same-day link is shared conditions rather than smoke: dry, clear, stagnant days let satellites see more fires and also trap pollution over the city. The upwind effect is larger, but the intervals overlap, so smoke transport is not proven.
 
-**November 2019** (pending re-review). The extreme week needed a labelled check, not just a description. That check (section 5) turned out to matter more than expected.
+**November 2019** (approved). The extreme week needed a labelled check, not just a description. That check (section 5) turned out to matter more than expected.
 
 **Comparison with earlier work** (approved). The numbers are not directly comparable with Cusworth et al. (2018), who estimated fires' share of Delhi's peak PM2.5 enhancements (7-78%) with a transport model, while this is a marginal statistical effect. The weak predictive gain fits better with Mangaraj et al. (2025), who found weak fire-PM2.5 coupling for Delhi.
 
@@ -119,4 +119,4 @@ make setup && make data && make test && make results && make posthoc
 
 ## How this was built
 
-The research question, hypotheses and design choices D1-D7 were reviewed by me at checkpoints. The code, data pipeline, analysis runs and first drafts of this report were written with Claude Code (an AI coding assistant). Interpretation sections are marked by whether I approved them, and decisions still marked "Proposed" in [DECISIONS.md](DECISIONS.md) have not been reviewed yet.
+The research question, hypotheses and design choices D1-D7 were reviewed by me at checkpoints. The code, data pipeline, analysis runs and first drafts of this report were written with Claude Code (an AI coding assistant). Interpretation was drafted with Claude and approved by me (section 6), and decisions still marked "Proposed" in [DECISIONS.md](DECISIONS.md) have not been reviewed yet.
