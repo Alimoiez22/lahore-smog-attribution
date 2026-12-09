@@ -51,9 +51,11 @@ class Spec:
     features: list[str]
 
 
-def model_specs(table: pd.DataFrame, fire_kind: str = "up") -> list[Spec]:
+def model_specs(
+    table: pd.DataFrame, fire_kind: str = "up", lags: tuple[int, ...] = (0, 1, 2, 3)
+) -> list[Spec]:
     weather = WEATHER_COLS + CALENDAR_COLS
-    fires = fire_cols(table, fire_kind)
+    fires = fire_cols(table, fire_kind, lags)
     return [
         Spec("B1_climatology", "climatology", []),
         Spec("B2_weather_linear", "linear", weather),

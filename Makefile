@@ -1,6 +1,6 @@
 UV := uv run
 
-.PHONY: setup data test lint results all
+.PHONY: setup data test lint results posthoc all
 
 ## setup: install the locked environment
 setup:
@@ -23,4 +23,8 @@ lint:
 results:
 	$(UV) python -m smog.cli results
 
-all: data test results
+## posthoc: checks added after the first results (D13-D16); needs `make results` first
+posthoc:
+	$(UV) python -m smog.cli posthoc
+
+all: data test results posthoc

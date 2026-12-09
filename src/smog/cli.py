@@ -1,4 +1,4 @@
-"""`python -m smog.cli data` and `python -m smog.cli results`."""
+"""`python -m smog.cli data`, `... results` and `... posthoc`."""
 
 from __future__ import annotations
 
@@ -8,6 +8,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 from dotenv import load_dotenv
 
@@ -101,8 +102,10 @@ def _station_table(
     return t
 
 
-def _evaluate(s: Settings, t: pd.DataFrame, fire_kind: str = "up") -> pd.DataFrame:
-    specs = model_specs(t, fire_kind)
+def _evaluate(
+    s: Settings, t: pd.DataFrame, fire_kind: str = "up", lags: tuple[int, ...] = (0, 1, 2, 3)
+) -> pd.DataFrame:
+    specs = model_specs(t, fire_kind, lags)
     preds = leave_one_winter_out(t, specs)
     return score_table(preds, specs, s.bootstrap_block_days, s.bootstrap_reps, s.random_seed)
 
@@ -208,14 +211,53 @@ def cmd_results(s: Settings) -> int:
     return 0
 
 
+def cmd_posthoc(s: Settings) -> int:
+    """Checks added after the first results were seen (decisions D13-D16). Labelled post-hoc."""
+    table = RESULTS / "table_headline_station.csv"
+    if not table.exists():
+        print("posthoc: run `make results` first")
+        return 1
+    t = pd.read_csv(table, parse_dates=["date"])
+    fire = [c for c in t.columns if c.startswith("fires_")]
+    rows = []
+
+    def add(check: str, scores: pd.DataFrame) -> None:
+        scores.insert(0, "check", check)
+        rows.append(scores)
+
+    # D13: log(1 + count) so a few extreme fire days (early Nov 2019) do not dominate.
+    t_log = t.copy()
+    t_log[fire] = np.log1p(t_log[fire])
+    add("log1p_fire_counts", _evaluate(s, t_log))
+    # D14: leave winter 2019 out entirely.
+    t_no19 = t[t["winter"] != 2019].reset_index(drop=True)
+    add("without_winter_2019", _evaluate(s, t_no19))
+    # D15: forecast setting, fires from 1-3 days before only (same-day fires are not known ahead).
+    add("lags_1_to_3_only", _evaluate(s, t, "up", (1, 2, 3)))
+    pd.concat(rows).to_csv(RESULTS / "posthoc_scores.csv", index=False)
+
+    e = effect_per_100_fires(t_no19, "up")
+    e.insert(0, "check", "without_winter_2019")
+    e.to_csv(RESULTS / "posthoc_effect_without_2019.csv", index=False)
+
+    # D16 (diagnostic): drop only 6-9 Nov 2019, the days that carry the 6 Nov fire count
+    # (5,663 upwind detections, then rain) at lags 0-3.
+    one_event = (t["date"] >= "2019-11-06") & (t["date"] <= "2019-11-09")
+    e = effect_per_100_fires(t[~one_event], "up")
+    e.insert(0, "check", "without_2019-11-06_to_09")
+    e.to_csv(RESULTS / "posthoc_effect_without_6_to_9_nov_2019.csv", index=False)
+    print(f"posthoc: written to {RESULTS.relative_to(ROOT)}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     load_dotenv(ROOT / ".env")
     load_dotenv(ROOT.parent / ".env")
     ap = argparse.ArgumentParser(prog="smog")
-    ap.add_argument("command", choices=["data", "results"])
+    ap.add_argument("command", choices=["data", "results", "posthoc"])
     args = ap.parse_args(argv)
     s = load_settings()
-    return cmd_data(s) if args.command == "data" else cmd_results(s)
+    return {"data": cmd_data, "results": cmd_results, "posthoc": cmd_posthoc}[args.command](s)
 
 
 if __name__ == "__main__":
