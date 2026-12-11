@@ -1,5 +1,7 @@
 # lahore-smog-attribution
 
+**[Project report (PDF)](report/Project_Report.pdf)** · [read it on GitHub](report/Project_Report.md)
+
 How much of the day-to-day variation in Lahore's winter PM2.5 is explained by crop-residue fires upwind, after accounting for weather?
 
 **Result (v1).** In the pre-registered analysis, upwind fire counts do not measurably improve prediction of daily winter PM2.5 once weather is included (gradient boosting: MAE gain +0.6 µg/m³, 95% CI -1.5 to 2.9). The only clear link is same-day: **+2.4 µg/m³ per 100 more upwind fires (0.9 to 3.9)**, over 644 days at the US Diplomatic Post, winters 2019-2024. A downwind placebo shows a weaker same-day link (+1.1, -0.0 to 2.2), so part of it may be shared weather rather than smoke.
