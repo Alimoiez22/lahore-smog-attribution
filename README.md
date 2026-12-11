@@ -35,6 +35,37 @@ make posthoc                    # post-hoc checks D13-D16 (exploratory)
 
 Fires are counted per day in rings around the US Diplomatic Post (0-100, 100-250, 250-500 km) when they lie within ±30° of the direction the day's wind comes from. Models with and without these fire counts are compared with leave-one-winter-out cross-validation, and a downwind-fire placebo checks that the result is about smoke transport, not season. Details and every design decision: [docs/PROJECT_BRIEF.md](docs/PROJECT_BRIEF.md), [docs/DECISIONS.md](docs/DECISIONS.md). Related studies: [docs/RESEARCH.md](docs/RESEARCH.md).
 
+## Tools and why they were chosen
+
+| Tool | What it does here | Why this one |
+|---|---|---|
+| pandas, NumPy | Daily table of PM2.5, weather and fires | Enough for daily data |
+| NASA FIRMS (VIIRS) | Fire detections from two satellites | Free, daily and covers both Punjabs |
+| Open-Meteo (ERA5) | Wind, temperature, humidity, rain, boundary-layer height | Free archive, and wind at 100 m is less affected by the city surface |
+| scikit-learn | Linear and gradient boosting models, with and without fires | Shows whether fires improve prediction on a winter the model has not seen |
+| statsmodels | Regression with Newey-West errors | Neighbouring days are correlated, and ordinary errors would look too certain |
+| pytest, ruff, mypy, GitHub Actions | Tests and CI | Run on every push |
+
+## Build steps
+
+1. **Write the question and the "no effect" rules first,** before any fire or PM2.5 data was downloaded.
+2. **Collect three sources** and record the size, dates and SHA-256 of each file.
+3. **Count fires upwind.** For each day, count the fires lying within ±30° of where the wind comes from, in three distance rings.
+4. **Compare twin models,** weather only against weather plus fires, leaving out one winter at a time.
+5. **Run a placebo** with fires downwind. Smoke cannot come from there, so an equal effect would mean something else is at work.
+6. **Report the result as it came out,** and keep later checks apart from the planned ones.
+
+## Problems found and how they were solved
+
+| Problem | How it showed up | What fixed it |
+|---|---|---|
+| Random splits would leak | Neighbouring days look alike, so a random test day is nearly a copy of a training day | Each test winter is left out completely, and intervals resample 7-day blocks |
+| A link could be just shared weather | Calm, dry days bring both fires and trapped pollution | The downwind placebo shows a weaker same-day link, so the report says part of the effect may be weather |
+| Four days changed the answer | Around 6 November 2019 a record 5,663 upwind detections coincided with rain, and a linear model cannot handle that | Extra checks without those days are reported, but labelled as made after seeing the data |
+| Averaging wind direction | The plain average of 359° and 1° is 180°, the opposite direction | Wind is averaged as vectors |
+| Downloads broke halfway | Network drops and low memory stopped the data step | Requests retry after connection errors, and the plotting library loads only when a figure is drawn |
+| The monitor's data has no stated licence | It cannot be republished safely | No raw data is committed. A manifest records exactly which files were used |
+
 ## Limitations
 
 - Association, not proof of cause.
